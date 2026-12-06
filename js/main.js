@@ -27,7 +27,7 @@ function applyTexts(data) {
 function renderNav(data) {
   const list = $("[data-nav-links]");
   list.innerHTML = "";
-  data.nav.links.forEach((link) => {
+  [...data.nav.links, data.nav.cta].forEach((link) => {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = link.target;
@@ -35,10 +35,6 @@ function renderNav(data) {
     li.append(a);
     list.append(li);
   });
-
-  const cta = $("[data-nav-cta]");
-  cta.href = data.nav.cta.target;
-  cta.textContent = data.nav.cta.label;
 }
 
 function initMenu(data) {
