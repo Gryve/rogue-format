@@ -46,6 +46,10 @@ sul sito non cambia nulla. Più avanti ti spiego quali file usare davvero.
 
 ## 3. Modificare un testo (5 passaggi)
 
+> Da quando `main` è protetta, le modifiche non si salvano più direttamente sul sito:
+> passano da una **Pull Request** che devi approvare tu. Sono due click in più, ma
+> niente può finire online senza il tuo ok.
+
 1. Apri il repository su GitHub e clicca su **`text.json`**.
    (Devi essere loggato con l'account possessore del repository: se non vedi la matita,
    non hai i permessi per modificare.)
@@ -53,10 +57,15 @@ sul sito non cambia nulla. Più avanti ti spiego quali file usare davvero.
 3. Ora puoi scrivere nel file come in un documento. Cerca la frase che vuoi cambiare
    con `Ctrl`+`F` (o `Cmd`+`F` su Mac) e riscrivila.
 4. Clicca il bottone verde **"Commit changes..."** in alto.
-5. Nella finestra che si apre scrivi un messaggio (per esempio "aggiornato orario")
-   e clicca **"Commit changes"**.
+5. Nella finestra che si apre:
+   - scrivi un messaggio (per esempio "aggiornato orario");
+   - scegli **"Create a new branch for this commit and start a pull request"**
+     (la voce "Commit directly to the `main` branch" è disattivata: è la protezione);
+   - lascia il nome di branch che propone GitHub e clicca **"Propose changes"**.
+6. Si apre la pagina della Pull Request: clicca **"Create pull request"**, poi
+   **"Merge pull request"** e infine **"Confirm merge"**.
 
-Fatto: la modifica è online. Di solito ci vogliono **da 1 a 5 minuti** prima che si veda.
+Solo dopo il merge la modifica va online. Di solito ci vogliono **da 1 a 5 minuti** prima che si veda.
 
 ### Le tre regole d'oro del JSON
 
@@ -189,7 +198,8 @@ Il numero (`640` o `1200`) è la larghezza in pixel: 640 è l'anteprima nella li
    per eliminarlo, poi scrivi un messaggio e conferma.
 4. Torna nella cartella `asset/optimized/`, clicca **"Add file" → "Upload files"**
    e trascina il file nuovo.
-5. Clicca **"Commit changes"**.
+5. Clicca **"Commit changes"** e, come per i testi, scegli **"Create a new branch
+   and start a pull request"**: poi crea la Pull Request e fai **"Merge pull request"**.
 
 **Importante: sostituisci tutti e quattro i file.** Il sito dà la priorità alle versioni
 `.webp`: se ne lasci anche solo una vecchia, vedrai ancora l'immagine vecchia.
@@ -232,7 +242,8 @@ forzare il ricaricamento.
 Se non vedi ancora la modifica:
 
 - aspetta 2-5 minuti: GitHub ha una "cache" che a volte trattiene la versione vecchia;
-- controlla di aver salvato il file con "Commit changes" (la matita da sola non basta);
+- controlla di aver salvato il file **e** di aver fatto il merge della Pull Request
+  (la matita da sola non basta, e nemmeno il "Commit changes");
 - controlla di essere sul branch giusto (**main**), in alto a sinistra nel repository.
 
 ---
@@ -251,7 +262,8 @@ vecchio e salva di nuovo.
 2. Trova il commit della modifica che ti dà problemi e cliccaci sopra.
 3. In alto a destra del commit clicca **"Revert"**.
 
-GitHub crea una modifica che annulla la tua e la pubblica: il sito torna come prima.
+GitHub prepara una modifica che annulla quella sbagliata e ti chiede di aprirne una
+Pull Request: creala e fai il merge, e il sito torna come prima.
 
 **Se il sito mostra "Testi non caricati":** significa che `text.json` ha un errore di
 grammatica (di solito una virgola o una parentesi di troppo). Torna al capitolo prima
@@ -293,8 +305,8 @@ ed è commentato.
 
 | Voglio... | File | Come |
 | --- | --- | --- |
-| Cambiare una frase | `text.json` | matita → modifica → Commit changes |
-| Aggiungere un appuntamento | `text.json` → `doveGiocare.events` | copia un blocco, cambialo, Controlla la virgola |
-| Cambiare un'immagine | `asset/optimized/` | Cestino sul vecchio → Upload files del nuovo |
+| Cambiare una frase | `text.json` | matita → modifica → Commit changes → Pull Request → Merge |
+| Aggiungere un appuntamento | `text.json` → `doveGiocare.events` | copia un blocco, cambialo, controlla la virgola, poi Pull Request |
+| Cambiare un'immagine | `asset/optimized/` | Cestino sul vecchio → Upload files del nuovo → Pull Request |
 | Vedere il risultato | indirizzo del sito | `Ctrl`+`F5`, aspetta qualche minuto |
 | Annullare | lista dei commits | "Revert" |
