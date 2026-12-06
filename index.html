@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<meta name="description" content="">
+<meta name="theme-color" content="#120C0E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="">
+<meta property="og:description" content="">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" type="image/png" href="asset/optimized/favicon.png">
+<link rel="apple-touch-icon" href="asset/optimized/apple-touch-icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main" data-text="ui.skipLink"></a>
+
+<!-- Unico testo non presente in text.json: è il messaggio che serve proprio quando
+     text.json non si carica, quindi non può dipendere da esso. -->
+<div class="load-error" role="alert" data-load-error hidden>
+  <h2>Testi non caricati</h2>
+  <p>Il sito legge tutti i testi da text.json: aprilo da un server locale invece di fare doppio clic su index.html.</p>
+</div>
+
+<header class="nav" data-nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <picture class="brand-mark">
+        <source type="image/webp" srcset="asset/optimized/logo-640.webp 640w" sizes="40px">
+        <img src="asset/optimized/logo-640.jpg" width="40" height="37" alt="" decoding="async">
+      </picture>
+      <span class="brand-name" data-text="nav.brand"></span>
+    </a>
+
+    <button class="nav-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav-panel">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only" data-text="ui.menuOpen"></span>
+    </button>
+
+    <nav class="nav-panel" id="nav-panel" data-nav-panel data-open="false" aria-label="Sezioni del sito">
+      <ul class="nav-links" data-nav-links></ul>
+      <a class="btn btn-solid nav-cta" data-nav-cta href="#dove-giocare"></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="hero">
+    <div class="hero-band" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker" data-text="hero.kicker"></p>
+        <h1 class="hero-title" data-text="hero.title"></h1>
+        <p class="hero-sub" data-text="hero.subtitle"></p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" data-hero-primary href="#scopri"></a>
+          <a class="btn btn-line" data-hero-secondary href="#regole"></a>
+        </div>
+      </div>
+
+      <figure class="hero-logo">
+        <picture>
+          <source type="image/webp" srcset="asset/optimized/logo-640.webp 640w, asset/optimized/logo-1200.webp 1200w" sizes="(min-width: 900px) 420px, 78vw">
+          <img src="asset/optimized/logo-1200.jpg"
+               srcset="asset/optimized/logo-640.jpg 640w, asset/optimized/logo-1200.jpg 1200w"
+               sizes="(min-width: 900px) 420px, 78vw"
+               width="1312" height="1199"
+               alt="" data-alt="hero.logoAlt"
+               decoding="async" fetchpriority="high">
+        </picture>
+      </figure>
+
+      <p class="hero-scroll" aria-hidden="true">
+        <span class="hero-scroll-line"></span>
+        <span data-text="hero.scrollHint"></span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-scopri" id="scopri" data-section>
+    <div class="section-inner">
+      <header class="section-head">
+        <h2 class="section-title" data-text="scopri.title"></h2>
+        <p class="lead" data-text="scopri.lead"></p>
+      </header>
+
+      <div class="scopri-grid">
+        <div class="prose" data-scopri-paragraphs></div>
+        <div class="pillars">
+          <h3 class="pillars-title" data-text="scopri.pillarsTitle"></h3>
+          <dl class="pillars-list" data-scopri-pillars></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-regole" id="regole" data-section>
+    <div class="section-inner">
+      <header class="section-head">
+        <h2 class="section-title" data-text="regole.title"></h2>
+        <p class="lead" data-text="regole.lead"></p>
+      </header>
+      <ol class="clauses" data-rules-clauses></ol>
+    </div>
+  </section>
+
+  <section class="section section-banned" id="banned" data-section>
+    <div class="section-inner">
+      <header class="section-head section-head-paper">
+        <h2 class="section-title" data-text="banned.title"></h2>
+        <p class="lead" data-text="banned.lead"></p>
+      </header>
+      <div class="sheets" data-banned-cards></div>
+    </div>
+  </section>
+
+  <section class="section section-where" id="dove-giocare" data-section>
+    <div class="section-inner">
+      <header class="section-head">
+        <h2 class="section-title" data-text="doveGiocare.title"></h2>
+        <p class="lead" data-text="doveGiocare.lead"></p>
+      </header>
+      <div class="slots" data-where-events></div>
+      <p class="where-note" data-text="doveGiocare.note"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <picture class="brand-mark">
+        <source type="image/webp" srcset="asset/optimized/logo-640.webp 640w" sizes="48px">
+        <img src="asset/optimized/logo-640.jpg" width="48" height="44" alt="" decoding="async" loading="lazy">
+      </picture>
+      <div>
+        <p class="footer-name" data-text="nav.brand"></p>
+        <p class="footer-tagline" data-text="footer.tagline"></p>
+      </div>
+    </div>
+    <p class="footer-disclaimer" data-text="footer.disclaimer"></p>
+    <a class="footer-top" href="#top">
+      <span aria-hidden="true">&uarr;</span>
+      <span data-text="footer.backToTop"></span>
+    </a>
+  </div>
+</footer>
+
+<dialog class="lightbox" data-lightbox aria-label="Foglio del formato" data-lightbox-label>
+  <div class="lightbox-stage">
+    <img data-lightbox-img alt="" decoding="async">
+  </div>
+  <p class="lightbox-caption" data-lightbox-caption></p>
+  <div class="lightbox-bar">
+    <button class="lb-btn" type="button" data-lightbox-prev>
+      <span class="sr-only" data-text="banned.lightbox.prev"></span>
+      <span aria-hidden="true">&larr;</span>
+    </button>
+    <p class="lightbox-counter" data-lightbox-counter></p>
+    <button class="lb-btn" type="button" data-lightbox-next>
+      <span class="sr-only" data-text="banned.lightbox.next"></span>
+      <span aria-hidden="true">&rarr;</span>
+    </button>
+    <button class="lb-btn lb-close" type="button" data-lightbox-close>
+      <span class="sr-only" data-text="banned.lightbox.close"></span>
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <p class="lightbox-hint" data-text="banned.lightbox.hint"></p>
+</dialog>
+
+<noscript>
+  <p class="noscript">Questo sito legge i testi da text.json con JavaScript: attivalo per vedere la pagina.</p>
+</noscript>
+
+</body>
+</html>

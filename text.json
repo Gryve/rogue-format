@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "lang": "it",
+    "title": "Rogue Format — Yu-Gi-Oh! a power level più basso",
+    "description": "Un formato alternativo di Yu-Gi-Oh! con power level più basso e senza le carte e le strategie più tossiche. Tre clausole, due fogli bandite, duelli che si giocano davvero."
+  },
+  "nav": {
+    "brand": "Rogue Format",
+    "logoAlt": "Emblema del Rogue Format: un volto tra ingranaggi, mantello e un bastone con una clessidra.",
+    "menuLabel": "Sezioni del sito",
+    "links": [
+      { "target": "#scopri", "label": "Scopri" },
+      { "target": "#regole", "label": "Le regole" },
+      { "target": "#banned", "label": "La banned" }
+    ],
+    "cta": { "target": "#dove-giocare", "label": "Dove giocare" }
+  },
+  "hero": {
+    "kicker": "Un formato alternativo di Yu-Gi-Oh!",
+    "title": "Rogue Format",
+    "subtitle": "Meno carte che decidono il duello prima che tu possa giocare. Meno combo che ti tolgono il turno. Il power level scende, il gioco resta.",
+    "primaryCta": { "target": "#scopri", "label": "Scopri il formato" },
+    "secondaryCta": { "target": "#regole", "label": "Leggi le regole" },
+    "logoAlt": "Emblema del Rogue Format: un volto tra ingranaggi, mantello e un bastone con una clessidra.",
+    "scrollHint": "Scorri"
+  },
+  "scopri": {
+    "title": "Scopri il formato",
+    "lead": "Rogue Format è un formato di Yu-Gi-Oh! costruito per chi vuole giocare mazzi forti, senza subire le partite più tossiche.",
+    "paragraphs": [
+      "Il problema non è la forza delle carte, è la frustrazione. Duello chiuso al primo turno, mazzi che ti impediscono di giocare, interruzioni che rendono inutile ogni tua mossa: sono poteri che non migliorano un duello.",
+      "Qui quella parte viene tagliata. Le clausole vietano le tre pratiche che rovinano di più la partita e il power level delle carte più forti viene contenuto, senza cancellare gli archetipi che sanno vincere.",
+      "Il risultato è un formato dove si costruisce, si risponde e si perde davvero. Le partite si giocano fino all'ultimo turno."
+    ],
+    "pillarsTitle": "Cosa cambia",
+    "pillars": [
+      { "title": "Power level più basso", "body": "Le carte più forti del gioco restano giocabili, ma non dominano più il tavolo." },
+      { "title": "Niente carte che bloccano", "body": "Se una carta impedisce di giocare, non entra nel formato." },
+      { "title": "Duello fino alla fine", "body": "Nessun turno saltato, nessuna vittoria al primo colpo: si vince giocando." }
+    ]
+  },
+  "regole": {
+    "title": "Le regole",
+    "lead": "Tre clausole. Sono tutto il regolamento del formato: il resto è Yu-Gi-Oh! di sempre.",
+    "clauseLabel": "Clausola",
+    "clauses": [
+      {
+        "id": "clausola-regalo-sgradito",
+        "title": "Regalo sgradito",
+        "tag": "Evocazioni sul terreno avversario",
+        "body": "Si possono evocare mostri sul terreno dell'avversario a condizione che non siano mostri floodgate (mostri che impediscono di evocare, aggiungere, attivare effetti o lockano in un tipo, attributo o archetipo)."
+      },
+      {
+        "id": "clausola-ftk",
+        "title": "FTK",
+        "tag": "Vincere al primo turno",
+        "body": "È severamente vietato: sconfiggere il proprio avversario portando i suoi Life Point sotto lo 0, fargli saltare il suo primo turno, o vincere in qualsiasi altro modo nel primo turno."
+      },
+      {
+        "id": "clausola-handrip",
+        "title": "HandRip",
+        "tag": "Carte tolte dalla mano",
+        "body": "È possibile scartare/distruggere/bandire/rimischiare ecc. carte dalla mano dell'avversario fino ad un massimo di 1 per turno. Sono comunque consentite le carte che fanno perdere carte all'avversario per poi fargliene guadagnare altrettante in un unico effetto. (Es. distruggi-mano)"
+      }
+    ]
+  },
+  "banned": {
+    "title": "La banned",
+    "lead": "Le carte che non entrano in un mazzo Rogue. Due fogli: le bandite e i floodgate.",
+    "cards": [
+      {
+        "key": "banned",
+        "title": "Bandite",
+        "tag": "Foglio 1",
+        "caption": "Le carte che non si giocano nel formato, in nessuna fase del duello. Nel foglio trovi anche la riga «Limited», con le carte ammesse in copia singola.",
+        "image": "asset/banned.jpeg",
+        "width": 1233,
+        "height": 872,
+        "alt": "Elenco delle carte bandite nel Rogue Format.",
+        "button": "Ingrandisci il foglio"
+      },
+      {
+        "key": "flood",
+        "title": "Floodgate",
+        "tag": "Foglio 2",
+        "caption": "Le carte che bloccano il gioco: impediscono di evocare, aggiungere o attivare, oppure limitano interi tipi, attributi e archetipi.",
+        "image": "asset/flood.jpeg",
+        "width": 1231,
+        "height": 877,
+        "alt": "Elenco delle carte floodgate bandite nel Rogue Format.",
+        "button": "Ingrandisci il foglio"
+      }
+    ],
+    "lightbox": {
+      "label": "Foglio del formato",
+      "close": "Chiudi",
+      "prev": "Foglio precedente",
+      "next": "Foglio successivo",
+      "counter": "Foglio {current} di {total}",
+      "hint": "Frecce per cambiare foglio, Esc per chiudere."
+    }
+  },
+  "doveGiocare": {
+    "title": "Dove giocare",
+    "lead": "Due appuntamenti fissi nella settimana, in due negozi di Roma.",
+    "events": [
+      {
+        "when": "Domenica alle 16",
+        "place": "Wildfire Store",
+        "city": "Roma",
+        "url": "https://www.wildfirestore.it"
+      },
+      {
+        "when": "Giovedì alle 20",
+        "place": "Il Covo del Nerd",
+        "city": "Roma",
+        "url": "https://www.ilcovodelnerd.com/il-covo-del-nerd-roma/"
+      }
+    ],
+    "linkLabel": "Sito del negozio",
+    "note": "Orari e sedi sono quelli pubblicati dai negozi."
+  },
+  "footer": {
+    "tagline": "Un formato fatto dai giocatori, per i giocatori.",
+    "disclaimer": "Rogue Format è un'iniziativa indipendente, senza scopo di lucro e senza legami con chi detiene i diritti di Yu-Gi-Oh! Marchi, personaggi e immagini appartengono ai loro proprietari.",
+    "backToTop": "Torna su"
+  },
+  "ui": {
+    "skipLink": "Vai al contenuto",
+    "menuOpen": "Apri il menu",
+    "menuClose": "Chiudi il menu"
+  }
+}

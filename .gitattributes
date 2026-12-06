@@ -1,0 +1,10 @@
+# Tutto il testo va nel repository con fine riga LF, così non compaiono
+# diff fantasma quando si modifica da Windows, Mac o direttamente da GitHub.
+* text=auto eol=lf
+
+# Le immagini sono binary: mai toccarne i byte
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.ico binary

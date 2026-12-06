@@ -1,0 +1,11 @@
+# File di sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Il sito non usa dipendenze, ma se un giorno servissero...
+node_modules/
