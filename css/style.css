@@ -233,8 +233,6 @@ button { font: inherit; color: inherit; }
 }
 .nav-links a[aria-current="true"] { color: var(--red-tint); }
 
-.nav-cta { align-self: flex-start; }
-
 /* ---------- hero ---------------------------------------------------------- */
 
 .hero {
@@ -860,8 +858,6 @@ button { font: inherit; color: inherit; }
   .nav-links a:hover { color: var(--bone); }
   .nav-links a[aria-current="true"] { color: var(--bone); }
   .nav-links a[aria-current="true"]::after { transform: scaleX(1); }
-
-  .nav-cta { margin-left: 0.25rem; align-self: center; }
 
   .hero-inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
   .hero-logo { justify-self: end; max-width: 26rem; }
