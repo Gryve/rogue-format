@@ -1,134 +1,139 @@
-# Guida: modificare il sito direttamente da GitHub
+# Guida: come modificare il sito Rogue Format
 
-Questa guida spiega come cambiare testi e immagini del sito **senza toccare il codice**,
-usando solo il browser. È scritta presupponendo zero esperienza.
+Questo documento spiega come aggiornare testi e immagini del sito **senza toccare
+il codice**, usando solo il browser. È pensato per chi non ha mai usato GitHub:
+se sai usare Google Documenti, sai fare anche questo.
 
-Seguila alla lettera la prima volta: se qualcosa non torna, torna all'ultimo capitolo
-("Se ho combinato un guaio").
-
----
-
-## 1. Dove vive il sito
-
-Il sito è pubblicato su GitHub Pages, all'indirizzo:
-
-```
-https://<TUO-UTENTE>.github.io/<NOME-REPO>/
-```
-
-Sostituisci `<TUO-UTENTE>` con il tuo nome utente GitHub e `<NOME-REPO>` con il nome
-del repository. Se non lo sai, apri il repository su GitHub e guarda la barra in alto:
-`github.com/<TUO-UTENTE>/<NOME-REPO>`.
-
-Ogni volta che modifichi un file e lo salvi, il sito si aggiorna da solo.
-Non serve nessun programma: GitHub è il posto dove lavori.
+Non serve installare nulla. Non serve sapere programmare.
 
 ---
 
-## 2. I file che ti servono
+## 1. Cosa ti serve
 
-Entrando nel repository vedi queste cartelle e file. Ti interessano solo due cose:
+- Un **account GitHub** (gratuito, si crea su <https://github.com>).
+- Il permesso di scrittura sulla repository: il responsabile del sito deve
+  aggiungerti come **collaboratore**. Se non vedi l'icona della matita quando apri
+  un file, il permesso non è ancora attivo: chiedilo a lui.
+- Un browser aggiornato (Chrome, Edge, Firefox, Safari).
+
+---
+
+## 2. Il sito e la repository
+
+| | |
+| --- | --- |
+| Sito online | <https://gryve.github.io/rogue-format/> |
+| Repository | <https://github.com/Gryve/rogue-format> |
+
+La **repository** è la cartella condivisa dove vivono i file del sito.
+Il **sito** è quello che vedono i visitatori: si aggiorna da solo quando le
+modifiche vengono pubblicate.
+
+---
+
+## 3. Come funziona la pubblicazione
+
+La branch principale si chiama `main` ed è **protetta**: nessuno può scriverci
+direttamente, nemmeno il responsabile.
+
+Ogni modifica segue sempre lo stesso percorso:
+
+```
+modifica → salvataggio su una branch separata → Pull Request → merge → sito online
+```
+
+In pratica: tu prepari la modifica, GitHub la mette da parte in una "proposta"
+(la **Pull Request**), e solo quando quella proposta viene **mergiata** arriva
+sul sito.
+
+> **Regola importante:** non fare mai tu il merge. Apri la Pull Request e fermati.
+> Il merge lo fa il responsabile, che così autorizza la pubblicazione.
+
+## 4. I file che ti servono
+
+Nella repository trovi diverse cartelle. Te ne interessano solo due:
 
 | File | A cosa serve |
 | --- | --- |
-| `text.json` | **Tutti i testi del sito.** È qui che cambi qualsiasi frase. |
-| `asset/optimized/` | **Le immagini che il sito mostra.** Sono quelle che sostituisci. |
+| `text.json` | **Tutti i testi del sito.** Ogni frase che leggi online viene da qui. |
+| `asset/optimized/` | **Le immagini che il sito mostra.** Sono queste che si sostituiscono. |
 
-Il resto (`index.html`, `css/`, `js/`, `tools/`, `README.md`) è il motore del sito
-e la sua documentazione: **non serve aprirlo**, a meno che tu non voglia cambiare
-la struttura della pagina.
+Il resto (`index.html`, `css/`, `js/`, `tools/`) è il motore del sito: non aprirlo,
+non serve per aggiornare i contenuti.
 
-E il file `asset/banned.jpeg`, `asset/flood.jpeg`, `asset/logoformato.jpeg`?
-Sono solo le fotocopie di partenza. **Il sito non le mostra**: se le sostituisci,
-sul sito non cambia nulla. Più avanti ti spiego quali file usare davvero.
+Attenzione: i file `asset/banned.jpeg`, `asset/flood.jpeg` e `asset/logoformato.jpeg`
+sono solo le immagini di partenza. **Il sito non le usa**: sostituirle non cambia
+niente. Per le immagini guarda il capitolo 8.
 
----
+## 5. Modificare un testo
 
-## 3. Modificare un testo (5 passaggi)
-
-> Da quando `main` è protetta, le modifiche non si salvano più direttamente sul sito:
-> passano da una **Pull Request** che devi approvare tu. Sono due click in più, ma
-> niente può finire online senza il tuo ok.
-
-1. Apri il repository su GitHub e clicca su **`text.json`**.
-   (Devi essere loggato con l'account possessore del repository: se non vedi la matita,
-   non hai i permessi per modificare.)
+1. Apri <https://github.com/Gryve/rogue-format> e clicca su **`text.json`**.
 2. In alto a destra del file clicca sull'icona della **matita** ("Edit this file").
-3. Ora puoi scrivere nel file come in un documento. Cerca la frase che vuoi cambiare
-   con `Ctrl`+`F` (o `Cmd`+`F` su Mac) e riscrivila.
-4. Clicca il bottone verde **"Commit changes..."** in alto.
+3. Cerca la frase da cambiare con `Ctrl`+`F` (`Cmd`+`F` su Mac) e riscrivila.
+   Cambia solo il testo **tra le virgolette**.
+4. Clicca il bottone verde **"Commit changes..."**.
 5. Nella finestra che si apre:
-   - scrivi un messaggio (per esempio "aggiornato orario");
-   - scegli **"Create a new branch for this commit and start a pull request"**
-     (la voce "Commit directly to the `main` branch" è disattivata: è la protezione);
-   - lascia il nome di branch che propone GitHub e clicca **"Propose changes"**.
-6. Si apre la pagina della Pull Request: clicca **"Create pull request"**, poi
-   **"Merge pull request"** e infine **"Confirm merge"**.
+   - scrivi un messaggio breve (es. "aggiornato orario del giovedì");
+   - scegli **"Create a new branch for this commit and start a pull request"**;
+   - clicca **"Propose changes"**.
+6. Si apre la pagina della Pull Request: clicca **"Create pull request"** e fermati.
+   Il merge lo farà il responsabile.
 
-Solo dopo il merge la modifica va online. Di solito ci vogliono **da 1 a 5 minuti** prima che si veda.
+Quando la Pull Request viene mergiata, la modifica va online in **1-5 minuti**.
 
-### Le tre regole d'oro del JSON
+## 6. Le tre regole del JSON
 
-Il file `text.json` ha una sua grammatica. Se la rompi, il sito smette di mostrare i testi.
+`text.json` ha una grammatica precisa. Se la rompi, il sito smette di mostrare i testi
+e compare il messaggio "Testi non caricati".
 
-1. **Non cancellare le virgolette, le graffe `{ }`, le parentesi quadre `[ ]` né le virgole**
-   che già ci sono. Cambia solo quello che sta *tra* le virgolette.
-2. **Non aggiungere una virgola dopo l'ultimo elemento** di una lista. Ecco un errore tipico:
+1. **Non cancellare virgolette `"`, graffe `{ }`, parentesi quadre `[ ]` e virgole.**
+   Cambia solo ciò che sta tra le virgolette.
+2. **Niente virgola dopo l'ultimo elemento** di una lista. Sbagliato:
 
    ```json
-   "note": "Orari e sedi sono quelli pubblicati dai negozi.",   ← virgola di troppo
+   "note": "Orari e sedi sono quelli pubblicati dai negozi.",
    }
    ```
 
-   Ecco la forma giusta:
+   Giusto:
 
    ```json
    "note": "Orari e sedi sono quelli pubblicati dai negozi."
    }
    ```
 
-3. **Non toccare le parti con due punti a sinistra** tipo `"title":`, `"when":`, `"url":`.
-   Quei nomi sono "etichette" che il sito usa per riconoscere i contenuti: se le cancelli,
-   il testo corrispondente sparisce dalla pagina.
+3. **Non rinominare le etichette** (`"title":`, `"when":`, `"url":`…).
+   Sono i nomi che il sito usa per riconoscere i contenuti.
 
-Se hai paura di sbagliare: prima di salvare, confronta la tua modifica con quella di prima.
-Se sei sicuro di non aver toccato nessuna virgola o parentesi, stai bene.
+Trucco: mentre modifichi, premi il tasto **`.`** (punto) sulla tastiera. Si apre
+un editor con i colori della sintassi, che evidenzia subito virgole e parentesi
+sbagliate. Per uscire ricarica la pagina.
 
----
-
-## 4. Esempi pronti
+## 7. Esempi pronti
 
 ### Cambiare un appuntamento in "Dove giocare"
 
-Apri `text.json`, cerca `"doveGiocare"` e modifica i valori:
+Cerca `"doveGiocare"` e modifica i valori:
 
 ```json
-"events": [
-  {
-    "when": "Domenica alle 16",
-    "place": "Wildfire Store",
-    "city": "Roma",
-    "url": "https://www.wildfirestore.it"
-  },
-  {
-    "when": "Giovedì alle 20",
-    "place": "Il Covo del Nerd",
-    "city": "Roma",
-    "url": "https://www.ilcovodelnerd.com/il-covo-del-nerd-roma/"
-  }
-]
+{
+  "when": "Domenica alle 16",
+  "place": "Wildfire Store",
+  "city": "Roma",
+  "url": "https://www.wildfirestore.it"
+}
 ```
 
-- `when` è il giorno e l'ora che si vedono in rosso.
-- `place` è il nome del negozio.
-- `city` è la città (se la togli, sparisce la riga).
-- `url` è il link: incolla l'indirizzo del negozio **senza** le parti tipo
-  `?utm_source=...&gclid=...`, sono solo codice per le pubblicità.
+- `when` = giorno e ora (la riga rossa)
+- `place` = nome del negozio
+- `city` = città (se la togli, la riga sparisce)
+- `url` = indirizzo del negozio, **senza** le parti tipo `?utm_source=...&gclid=...`
+  (sono solo tracciamenti pubblicitari)
 
-### Aggiungere un terzo appuntamento
+### Aggiungere un appuntamento
 
-Copia un blocco intero, incollalo dopo l'ultimo e cambiaci i valori.
-Attenzione alla virgola: va messo **alla fine del blocco precedente**, non dopo l'ultimo.
+Copia un blocco intero e incollalo dopo l'ultimo. La voce che precede la nuova deve
+chiudere con `},`, l'ultima con `}`.
 
 ```json
   {
@@ -139,174 +144,120 @@ Attenzione alla virgola: va messo **alla fine del blocco precedente**, non dopo 
   }
 ```
 
-Quindi la voce che precede la nuova deve chiudere con `},` (virgola compresa),
-mentre l'ultima chiude solo con `}`:
+### Cambiare una regola
 
-```json
-  {
-    "when": "Giovedì alle 20",
-    "place": "Il Covo del Nerd",
-    "city": "Roma",
-    "url": "https://www.ilcovodelnerd.com/il-covo-del-nerd-roma/"
-  },        ← qui la virgola
-  {
-    "when": "Sabato alle 18",
-    ...
-  }         ← e qui NO
-```
-
-### Cambiare una regola in "Le regole"
-
-Cerca `"clauses"`. Ogni clausola ha:
-
-- `title`: il nome grande (es. "Regalo sgradito")
-- `tag`: la riga piccola rossa sotto il titolo
-- `body`: il testo della regola
-
-Il campo `id` (es. `"clausola-ftk"`) serve solo per dare un nome alla clausola:
-**non modificarlo**.
+Cerca `"clauses"`. Ogni clausola ha `title` (nome grande), `tag` (riga rossa) e
+`body` (testo). Il campo `id` serve solo come nome interno: **non cambiarlo**.
 
 ### Cambiare una didascalia dei fogli banditi
 
-Cerca `"banned"` e poi `"caption"`: è il testo che sta sotto l'immagine del foglio.
+Cerca `"banned"` e poi `"caption"`: è il testo sotto l'immagine del foglio.
 
----
+## 8. Sostituire un'immagine
 
-## 5. Sostituire un'immagine
+Il sito **non usa** le immagini in `asset/`: usa quelle già ottimizzate nella cartella
+**`asset/optimized/`**, con nomi precisi.
 
-Qui c'è l'unico vero trabocchetto del sito.
-
-Le immagini che vedi online **non sono** quelle in `asset/`. Sono le versioni già
-ottimizzate nella cartella **`asset/optimized/`**, con nomi precisi.
-
-| Se vuoi cambiare... | Sostituisci questi file in `asset/optimized/` |
+| Se vuoi cambiare... | Sostituisci in `asset/optimized/` |
 | --- | --- |
-| Il foglio "Bandite" | `banned-640.webp`, `banned-1200.webp`, `banned-640.jpg`, `banned-1200.jpg` |
-| Il foglio "Floodgate" | `flood-640.webp`, `flood-1200.webp`, `flood-640.jpg`, `flood-1200.jpg` |
-| Il logo (hero, menu, footer) | `logo-640.webp`, `logo-1200.webp`, `logo-640.jpg`, `logo-1200.jpg` |
-| L'icona della scheda | `favicon.png` e `apple-touch-icon.jpg` |
+| Foglio "Bandite" | `banned-640.webp`, `banned-1200.webp`, `banned-640.jpg`, `banned-1200.jpg` |
+| Foglio "Floodgate" | `flood-640.webp`, `flood-1200.webp`, `flood-640.jpg`, `flood-1200.jpg` |
+| Logo (hero, menu, footer) | `logo-640.webp`, `logo-1200.webp`, `logo-640.jpg`, `logo-1200.jpg` |
+| Icona della scheda | `favicon.png` e `apple-touch-icon.jpg` |
 
-Il numero (`640` o `1200`) è la larghezza in pixel: 640 è l'anteprima nella lista,
-1200 è la versione grande che si apre quando clicchi "Ingrandisci il foglio".
+Il numero è la larghezza: **640** è l'anteprima nella lista, **1200** è la versione
+grande che si apre cliccando "Ingrandisci il foglio".
 
-### Come si fa, passo passo
+### Passi
 
-1. Prepara la nuova immagine (va bene anche un JPEG qualsiasi: esportala da Canva,
-   da Photoshop o fotila e basta).
-2. Nel repository entra in **`asset/optimized/`**.
-3. Apri il file vecchio che vuoi cambiare e clicca sull'icona del **Cestino**
-   per eliminarlo, poi scrivi un messaggio e conferma.
-4. Torna nella cartella `asset/optimized/`, clicca **"Add file" → "Upload files"**
-   e trascina il file nuovo.
-5. Clicca **"Commit changes"** e, come per i testi, scegli **"Create a new branch
-   and start a pull request"**: poi crea la Pull Request e fai **"Merge pull request"**.
+1. Prepara l'immagine nuova (va bene un JPEG qualsiasi).
+2. Entra in **`asset/optimized/`**.
+3. Apri il file vecchio e clicca sull'icona del **Cestino** per eliminarlo.
+4. Clicca **"Add file" → "Upload files"** e trascina il file nuovo.
+5. Clicca **"Commit changes"**, scegli **"Create a new branch and start a pull request"**
+   e apri la Pull Request.
 
-**Importante: sostituisci tutti e quattro i file.** Il sito dà la priorità alle versioni
-`.webp`: se ne lasci anche solo una vecchia, vedrai ancora l'immagine vecchia.
+**Sostituisci tutti e quattro i file.** Il sito dà la priorità ai `.webp`: se ne lasci
+uno vecchio, continuerai a vedere l'immagine vecchia.
 
-Se preferisci evitare i due passaggi, puoi anche trascinare direttamente il file nuovo
-nella lista dei file: se esiste già con lo stesso nome viene sostituito.
+### Dimensioni e proporzioni
 
-### Quanto deve essere grande?
+- file `640`: lato lungo circa 640 px
+- file `1200`: lato lungo circa 1200 px
+- formato JPEG o PNG
 
-- I file da **640**: lato lungo circa 640 pixel.
-- I file da **1200**: lato lungo circa 1200 pixel.
-- Formato **JPEG** o **PNG**, non serve nient'altro.
+In `text.json`, ogni foglio ha `"width"` e `"height"`: sono le proporzioni originali.
+Se la nuova immagine ha proporzioni molto diverse, aggiorna anche quei due numeri,
+altrimenti risulta stirata.
 
-Il sito converte automaticamente le immagini in `.webp`? **No**: quelle sono già pronte
-nel repository e pesano molto meno. Se carichi solo dei `.jpg` (avendo eliminato i
-`.webp` corrispondenti, come spiegato sopra) il sito le usa lo stesso e tutto funziona,
-solo che l'immagine pesa un po' di più. Per il massimo dell'ottimizzazione chiedi a chi
-sviluppa di rigenerare anche i `.webp`.
+## 9. La Pull Request, in pratica
 
-### Attenzione alle proporzioni
+Dopo il salvataggio GitHub ti porta sulla pagina della Pull Request. Lì trovi:
 
-In `text.json`, dentro ogni foglio bandito, ci sono due numeri:
+- **"Create pull request"** → crea la proposta (fallo sempre).
+- **"Merge pull request"** → pubblica la modifica. **Non usarlo**: è compito del
+  responsabile. Finché non approva, il pulsante resta disattivato.
+- **"Close pull request"** → annulla la proposta senza pubblicare nulla.
 
-```json
-"width": 1233,
-"height": 872,
-```
+La PR ha bisogno di **un'approvazione del responsabile**. Quando approva, il merge
+si sblocca; a quel punto fermati comunque e lascia a lui l'ultimo click.
 
-Servono perché la pagina non "salti" mentre l'immagine carica. Se metti un'immagine
-con proporzioni diverse (per esempio molto più larga), aggiorna anche quei due numeri,
-altrimenti l'immagine risulta stirata.
+Nella descrizione scrivi in due righe cosa hai cambiato e perché: serve a chi deve
+approvare.
 
----
+Se dopo l'approvazione carichi altre modifiche sulla stessa PR, l'approvazione
+decade e va richiesta di nuovo.
 
-## 6. Vedere il risultato
+## 10. Vedere il risultato
 
-Apri l'indirizzo del sito e fai **`Ctrl`+`F5`** (o `Cmd`+`Shift`+`R` su Mac) per
-forzare il ricaricamento.
+Dopo il merge, apri <https://gryve.github.io/rogue-format/> e fai **`Ctrl`+`F5`**
+(`Cmd`+`Shift`+`R` su Mac) per forzare il ricaricamento.
 
-Se non vedi ancora la modifica:
+Se non vedi la modifica:
 
-- aspetta 2-5 minuti: GitHub ha una "cache" che a volte trattiene la versione vecchia;
-- controlla di aver salvato il file **e** di aver fatto il merge della Pull Request
-  (la matita da sola non basta, e nemmeno il "Commit changes");
-- controlla di essere sul branch giusto (**main**), in alto a sinistra nel repository.
+- aspetta 2-5 minuti: GitHub ha una cache che trattiene la versione precedente;
+- controlla che la Pull Request sia stata **mergiata**, non solo aperta;
+- controlla di aver modificato il file giusto.
 
----
+## 11. Se qualcosa va storto
 
-## 7. Se ho combinato un guaio
+**Vuoi annullare una modifica non ancora mergiata:** apri la Pull Request e clicca
+**"Close pull request"**. Non arriva nulla sul sito.
 
-Niente panico: GitHub tiene la memoria di tutto.
+**Hai rotto `text.json` e il sito mostra "Testi non caricati":** torna sul file,
+controlla virgole e parentesi, oppure correggi dalla Pull Request. Se la Pull Request
+è già stata mergiata, chiedi al responsabile di fare **"Revert"**.
 
-**Per annullare una modifica sola:** apri il file, clicca sulla matita, rimetti il testo
-vecchio e salva di nuovo.
+**Hai caricato l'immagine sbagliata:** rifai la procedura con quella giusta e apri
+una nuova Pull Request.
 
-**Per tornare esattamente a com'era prima:**
+Niente di tutto questo è irreversibile: GitHub tiene la storia di ogni modifica e si
+può sempre tornare indietro.
 
-1. Nel repository clicca su **Commits** (la voce in alto con il numero e la storia
-   delle modifiche, tipo "12 commits").
-2. Trova il commit della modifica che ti dà problemi e cliccaci sopra.
-3. In alto a destra del commit clicca **"Revert"**.
+## 12. Cosa non si può fare solo col JSON
 
-GitHub prepara una modifica che annulla quella sbagliata e ti chiede di aprirne una
-Pull Request: creala e fai il merge, e il sito torna come prima.
+Con `text.json` puoi cambiare tutti i **contenuti**: frasi, titoli, didascalie,
+appuntamenti, clausole, fogli banditi, link.
 
-**Se il sito mostra "Testi non caricati":** significa che `text.json` ha un errore di
-grammatica (di solito una virgola o una parentesi di troppo). Torna al capitolo prima
-e controlla le virgole, oppure usa "Revert" sul tuo ultimo commit.
+Non puoi invece:
 
----
+- creare una sezione nuova (es. "Chi siamo");
+- cambiare colori, caratteri o stile;
+- aggiungere menu, gallerie o nuove funzioni.
 
-## 8. Un trucchetto per non sbagliare col JSON
+Per queste cose serve modificare il codice (`index.html`, `css/style.css`,
+`js/main.js`): parlane con il responsabile.
 
-Mentre modifichi un file su GitHub, premi il tasto **`.`** (punto) sulla tastiera:
-si apre l'editor di VS Code direttamente nel browser, con i colori della sintassi.
-Se una virgola o una parentesi sono di troppo, il colore te lo fa capire subito.
-Per chiudere basta ricaricare la pagina del repository.
+## Riepilogo
 
----
-
-## 9. Cosa NON si può fare solo col JSON
-
-Il JSON copre tutti i **contenuti**. Non copre la **struttura** della pagina.
-
-Quindi sì, con `text.json` da solo puoi:
-
-- cambiare qualsiasi frase, titolo o didascalia;
-- aggiungere, togliere o riordinare appuntamenti, clausole e fogli banditi;
-- cambiare i link.
-
-Invece no, serve qualcuno che tocchi il codice se vuoi:
-
-- creare una sezione nuova (per esempio "Chi siamo" o "Il regolamento completo");
-- cambiare i colori, i caratteri o lo stile;
-- aggiungere un menù a tendina o una galleria di immagini.
-
-In quei casi basta chiedere: il codice è tutto in `index.html`, `css/style.css` e `js/main.js`,
-ed è commentato.
-
----
-
-## Riepilogo lampo
-
-| Voglio... | File | Come |
+| Voglio... | Dove | Come |
 | --- | --- | --- |
-| Cambiare una frase | `text.json` | matita → modifica → Commit changes → Pull Request → Merge |
-| Aggiungere un appuntamento | `text.json` → `doveGiocare.events` | copia un blocco, cambialo, controlla la virgola, poi Pull Request |
-| Cambiare un'immagine | `asset/optimized/` | Cestino sul vecchio → Upload files del nuovo → Pull Request |
-| Vedere il risultato | indirizzo del sito | `Ctrl`+`F5`, aspetta qualche minuto |
-| Annullare | lista dei commits | "Revert" |
+| Cambiare una frase | `text.json` | matita → modifica → Commit → Pull Request |
+| Aggiungere un appuntamento | `text.json` → `doveGiocare.events` | copia un blocco, cambia i valori, attento alla virgola |
+| Cambiare un'immagine | `asset/optimized/` | elimina il vecchio → Upload del nuovo → Pull Request |
+| Annullare | pagina della Pull Request | "Close pull request" |
+| Pubblicare | pagina della Pull Request | lo fa il responsabile con "Merge" |
+
+**In una frase:** modifica, salva su una branch, apri la Pull Request, fermati.
+Al merge pensa il responsabile.
+

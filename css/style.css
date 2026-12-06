@@ -122,8 +122,9 @@ button { font: inherit; color: inherit; }
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
-  background: rgba(18, 12, 14, 0.72);
-  backdrop-filter: blur(10px);
+  /* Niente backdrop-filter qui: crea un containing block per i figli
+     position:fixed e il pannello mobile collasserebbe. Vedi media query desktop. */
+  background: rgba(18, 12, 14, 0.94);
   border-bottom: 1px solid transparent;
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
@@ -814,6 +815,11 @@ button { font: inherit; color: inherit; }
 }
 
 @media (min-width: 900px) {
+  .nav {
+    background: rgba(18, 12, 14, 0.72);
+    backdrop-filter: blur(10px);
+  }
+
   .nav-toggle { display: none; }
 
   .nav-panel {
