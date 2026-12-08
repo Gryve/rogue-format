@@ -17,9 +17,9 @@ css/style.css         design system, responsive, animazioni
 js/main.js            legge text.json e monta il DOM
 text.json             ⬅ TUTTI i testi del sito
 asset/                immagini originali
-asset/optimized/      immagini WebP + JPEG ottimizzate, favicon
+asset/logo/           logo vettoriale (SVG, varianti per fondo scuro e chiaro)
+asset/optimized/      immagini WebP + JPEG ottimizzate, favicon, og:image
 tools/serve.mjs       server statico per l'anteprima locale (non serve online)
-rules.txt             appunti originali da cui sono presi i titoli delle clausole
 ```
 
 ## Anteprima locale
@@ -89,6 +89,9 @@ poco più di 300 KB per visita).
 - Animazioni d'ingresso disattivate con `prefers-reduced-motion: reduce`.
 - Immagini in WebP con fallback JPEG, `srcset`/`sizes`, `width`/`height`
   dichiarati e `loading="lazy"` su tutto tranne il logo.
+- Il logo è in SVG (`asset/logo/`), con variante per fondo scuro e per fondo
+  chiaro: resta nitido a ogni dimensione e pesa una frazione delle vecchie
+  immagini raster. L'anteprima social è `asset/optimized/og-cover.jpg`.
 - Caratteri da Google Fonts con `preconnect` e fallback di sistema.
 
 ## Unica eccezione alla regola "tutti i testi in text.json"

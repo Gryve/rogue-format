@@ -6,7 +6,7 @@
   },
   "nav": {
     "brand": "Rogue Format",
-    "logoAlt": "Emblema del Rogue Format: un volto tra ingranaggi, mantello e un bastone con una clessidra.",
+    "logoAlt": "Logo del Rogue Format: un volto feroce tra schegge appuntite, sopra la scritta ROGUE.",
     "menuLabel": "Sezioni del sito",
     "links": [
       { "target": "#scopri", "label": "Scopri" },
@@ -21,7 +21,7 @@
     "subtitle": "Meno carte che decidono il duello prima che tu possa giocare. Meno combo che ti tolgono il turno. Il power level scende, il gioco resta.",
     "primaryCta": { "target": "#scopri", "label": "Scopri il formato" },
     "secondaryCta": { "target": "#regole", "label": "Leggi le regole" },
-    "logoAlt": "Emblema del Rogue Format: un volto tra ingranaggi, mantello e un bastone con una clessidra.",
+    "logoAlt": "Logo del Rogue Format: un volto feroce tra schegge appuntite, sopra la scritta ROGUE.",
     "scrollHint": "Scorri"
   },
   "scopri": {
