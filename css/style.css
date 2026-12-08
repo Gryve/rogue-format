@@ -151,7 +151,8 @@ button { font: inherit; color: inherit; }
   color: var(--bone);
   text-decoration: none;
 }
-.brand-mark img { width: 2.4rem; }
+.brand-mark { display: block; }
+.brand-mark img { display: block; width: 2.4rem; height: auto; }
 .brand-name {
   font-family: var(--font-display);
   font-size: 1.4rem;
@@ -305,13 +306,23 @@ button { font: inherit; color: inherit; }
   gap: 0.75rem;
 }
 
-.hero-logo { position: relative; }
-.hero-logo picture {
-  display: block;
-  border: 1px solid rgba(200, 16, 46, 0.55);
-  box-shadow: 0 30px 90px -35px rgba(200, 16, 46, 0.75);
+.hero-logo { position: relative; width: min(72vw, 20rem); }
+.hero-logo::before {
+  content: "";
+  position: absolute;
+  inset: -18% -14%;
+  z-index: 0;
+  background: radial-gradient(closest-side, rgba(200, 16, 46, 0.32), transparent 72%);
+  pointer-events: none;
 }
-.hero-logo img { width: 100%; }
+.hero-logo-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 26px 55px rgba(10, 6, 8, 0.55));
+}
 
 .hero-scroll {
   display: flex;
@@ -717,7 +728,7 @@ button { font: inherit; color: inherit; }
   align-items: center;
   gap: 0.9rem;
 }
-.footer-brand img { width: 3rem; }
+.footer-brand img { display: block; width: 3rem; height: auto; }
 .footer-name {
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -860,7 +871,7 @@ button { font: inherit; color: inherit; }
   .nav-links a[aria-current="true"]::after { transform: scaleX(1); }
 
   .hero-inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
-  .hero-logo { justify-self: end; max-width: 26rem; }
+  .hero-logo { justify-self: end; width: 100%; max-width: 22rem; }
   .hero-scroll { grid-column: 1 / -1; }
 
   .sheets { grid-template-columns: repeat(2, minmax(0, 1fr)); }

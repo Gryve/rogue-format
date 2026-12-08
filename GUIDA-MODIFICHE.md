@@ -61,7 +61,7 @@ Nella repository trovi diverse cartelle. Te ne interessano solo due:
 Il resto (`index.html`, `css/`, `js/`, `tools/`) è il motore del sito: non aprirlo,
 non serve per aggiornare i contenuti.
 
-Attenzione: i file `asset/banned.jpeg`, `asset/flood.jpeg` e `asset/logoformato.jpeg`
+Attenzione: i file `asset/banned.jpeg` e `asset/flood.jpeg`
 sono solo le immagini di partenza. **Il sito non le usa**: sostituirle non cambia
 niente. Per le immagini guarda il capitolo 8.
 
@@ -155,15 +155,23 @@ Cerca `"banned"` e poi `"caption"`: è il testo sotto l'immagine del foglio.
 
 ## 8. Sostituire un'immagine
 
-Il sito **non usa** le immagini in `asset/`: usa quelle già ottimizzate nella cartella
-**`asset/optimized/`**, con nomi precisi.
+Il sito usa le immagini già ottimizzate nella cartella **`asset/optimized/`**, con nomi
+precisi, e i due SVG del logo nella cartella **`asset/logo/`**.
 
-| Se vuoi cambiare... | Sostituisci in `asset/optimized/` |
+| Se vuoi cambiare... | File da sostituire |
 | --- | --- |
-| Foglio "Bandite" | `banned-640.webp`, `banned-1200.webp`, `banned-640.jpg`, `banned-1200.jpg` |
-| Foglio "Floodgate" | `flood-640.webp`, `flood-1200.webp`, `flood-640.jpg`, `flood-1200.jpg` |
-| Logo (hero, menu, footer) | `logo-640.webp`, `logo-1200.webp`, `logo-640.jpg`, `logo-1200.jpg` |
-| Icona della scheda | `favicon.png` e `apple-touch-icon.jpg` |
+| Foglio "Bandite" | `asset/optimized/banned-640.webp`, `banned-1200.webp`, `banned-640.jpg`, `banned-1200.jpg` |
+| Foglio "Floodgate" | `asset/optimized/flood-640.webp`, `flood-1200.webp`, `flood-640.jpg`, `flood-1200.jpg` |
+| Logo (hero, menu, footer) | `asset/logo/rogue-lockup.svg` (hero) e `asset/logo/rogue-mark.svg` (menu e footer) |
+| Logo su fondo chiaro | `asset/logo/rogue-lockup-onlight.svg` e `asset/logo/rogue-mark-onlight.svg` |
+| Icona della scheda | `asset/optimized/favicon.svg`, `favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png` |
+| Immagine delle anteprime social | `asset/optimized/og-cover.jpg` (1200 × 630) |
+
+Il logo è in **SVG**, quindi si ingrandisce senza perdere qualità: `rogue-lockup.svg`
+è la versione completa (emblema + scritta) usata nell'hero, `rogue-mark.svg` è il solo
+emblema per menu e footer. Le varianti `-onlight` hanno l'inchiostro scuro e servono
+sopra un fondo chiaro (stampa, fogli): per usarle basta cambiare il percorso nell'`src`
+dell'immagine.
 
 Il numero è la larghezza: **640** è l'anteprima nella lista, **1200** è la versione
 grande che si apre cliccando "Ingrandisci il foglio".
