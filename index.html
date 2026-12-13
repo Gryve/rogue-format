@@ -10,6 +10,10 @@
 <meta property="og:title" content="">
 <meta property="og:description" content="">
 <meta property="og:locale" content="it_IT">
+<!-- hreflang vuole URL assoluti: se il sito cambia dominio aggiorna queste righe. -->
+<link rel="alternate" hreflang="it" href="https://gryve.github.io/rogue-format/">
+<link rel="alternate" hreflang="en" href="https://gryve.github.io/rogue-format/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://gryve.github.io/rogue-format/">
 <!-- Per le anteprime social il percorso dell'immagine deve essere assoluto:
      sostituisci asset/... con https://<tuo-dominio>/asset/... -->
 <meta property="og:image" content="asset/optimized/og-cover.jpg">
@@ -34,8 +38,9 @@
 <!-- Unico testo non presente in text.json: è il messaggio che serve proprio quando
      text.json non si carica, quindi non può dipendere da esso. -->
 <div class="load-error" role="alert" data-load-error hidden>
-  <h2>Testi non caricati</h2>
+  <h2>Testi non caricati<span aria-hidden="true"> / </span><span lang="en">Texts not loaded</span></h2>
   <p>Il sito legge tutti i testi da text.json: aprilo da un server locale invece di fare doppio clic su index.html.</p>
+  <p lang="en">This site loads all its texts from text.json: open it through a local server instead of double-clicking index.html.</p>
 </div>
 
 <header class="nav" data-nav>
@@ -47,14 +52,23 @@
       <span class="brand-name" data-text="nav.brand"></span>
     </a>
 
+    <nav class="nav-panel" id="nav-panel" data-nav-panel data-open="false" aria-label="Sezioni del sito" data-aria="nav.menuLabel">
+      <ul class="nav-links" data-nav-links></ul>
+    </nav>
+
+    <div class="lang-switch" role="group" aria-label="Lingua del sito" data-aria="ui.langLabel">
+      <button type="button" data-lang="it" aria-pressed="true">
+        <span aria-hidden="true">IT</span><span class="sr-only">Italiano</span>
+      </button>
+      <button type="button" data-lang="en" aria-pressed="false">
+        <span aria-hidden="true">EN</span><span class="sr-only">English</span>
+      </button>
+    </div>
+
     <button class="nav-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav-panel">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
       <span class="sr-only" data-text="ui.menuOpen"></span>
     </button>
-
-    <nav class="nav-panel" id="nav-panel" data-nav-panel data-open="false" aria-label="Sezioni del sito">
-      <ul class="nav-links" data-nav-links></ul>
-    </nav>
   </div>
 </header>
 
@@ -136,6 +150,21 @@
     </div>
   </section>
 
+  <section class="section section-muro" id="muro" data-section>
+    <div class="section-inner">
+      <div class="muro-grid">
+        <div class="muro-copy">
+          <header class="section-head">
+            <h2 class="section-title" data-text="muro.title"></h2>
+            <p class="lead" data-text="muro.lead"></p>
+          </header>
+          <div class="prose" data-muro-paragraphs></div>
+        </div>
+        <div class="muro-cards" data-muro-cards></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -157,7 +186,7 @@
   </div>
 </footer>
 
-<dialog class="lightbox" data-lightbox aria-label="Foglio del formato" data-lightbox-label>
+<dialog class="lightbox" data-lightbox aria-label="Foglio del formato" data-aria="banned.lightbox.label" data-lightbox-label>
   <div class="lightbox-stage">
     <img data-lightbox-img alt="" decoding="async">
   </div>
@@ -180,8 +209,32 @@
   <p class="lightbox-hint" data-text="banned.lightbox.hint"></p>
 </dialog>
 
+<dialog class="lightbox lightbox-muro" data-shame-lightbox aria-label="Carta del muro" data-aria="muro.lightbox.label">
+  <div class="lightbox-stage">
+    <img data-shame-lightbox-img alt="" decoding="async">
+  </div>
+  <p class="lightbox-caption" data-shame-lightbox-caption></p>
+  <div class="lightbox-bar">
+    <button class="lb-btn" type="button" data-shame-lightbox-prev hidden>
+      <span class="sr-only" data-text="muro.lightbox.prev"></span>
+      <span aria-hidden="true">&larr;</span>
+    </button>
+    <p class="lightbox-counter" data-shame-lightbox-counter></p>
+    <button class="lb-btn" type="button" data-shame-lightbox-next hidden>
+      <span class="sr-only" data-text="muro.lightbox.next"></span>
+      <span aria-hidden="true">&rarr;</span>
+    </button>
+    <button class="lb-btn lb-close" type="button" data-shame-lightbox-close>
+      <span class="sr-only" data-text="muro.lightbox.close"></span>
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <p class="lightbox-hint" data-text="muro.lightbox.hint"></p>
+</dialog>
+
 <noscript>
   <p class="noscript">Questo sito legge i testi da text.json con JavaScript: attivalo per vedere la pagina.</p>
+  <p class="noscript" lang="en">This site loads its texts from text.json with JavaScript: enable it to see the page.</p>
 </noscript>
 
 </body>

@@ -14,8 +14,9 @@ Per cambiare testi e immagini senza toccare il codice, c'è la
 ```
 index.html            struttura della pagina (nessun testo "cablato")
 css/style.css         design system, responsive, animazioni
-js/main.js            legge text.json e monta il DOM
-text.json             ⬅ TUTTI i testi del sito
+js/main.js            legge il file dei testi e monta il DOM
+text.json             ⬅ TUTTI i testi del sito (italiano)
+text.en.json          gli stessi testi in inglese
 asset/                immagini originali
 asset/logo/           logo vettoriale (SVG, varianti per fondo scuro e chiaro)
 asset/optimized/      immagini WebP + JPEG ottimizzate, favicon, og:image
@@ -24,7 +25,7 @@ tools/serve.mjs       server statico per l'anteprima locale (non serve online)
 
 ## Anteprima locale
 
-Il sito legge i testi con `fetch("text.json")`, quindi va aperto **da un server
+Il sito legge i testi con `fetch("text.json")` o `fetch("text.en.json")`, quindi va aperto **da un server
 locale**: aprendo `index.html` con doppio clic (protocollo `file://`) il browser
 blocca la lettura del file e compare il messaggio di errore.
 
@@ -55,15 +56,34 @@ Tutto ciò che si legge sulla pagina vive in `text.json`, organizzato per sezion
 | `regole` | titolo, lead ed elenco `clauses` (titolo, etichetta, testo) |
 | `banned` | titolo, lead ed elenco `cards` (i due fogli con le immagini) |
 | `doveGiocare` | titolo, lead, elenco `events` (giorno e ora, negozio, città, link) ed etichetta del link |
+| `muro` | titolo, lead, paragrafi ed elenco `cards` (le carte custom del muro della vergogna) |
 | `footer` | claim, disclaimer, "Torna su" |
-| `ui` | link "vai al contenuto", etichette del menu mobile |
+| `ui` | link "vai al contenuto", etichette del menu mobile e del selettore lingua |
 
 Dopo una modifica basta ricaricare la pagina: non c'è nulla da ricompilare.
 
+## Versione inglese
+
+Il sito esiste in italiano e in inglese, con lo stesso markup e le stesse immagini:
+
+- `text.json` → italiano (lingua predefinita)
+- `text.en.json` → inglese, **con le stesse chiavi** del file italiano
+
+Il selettore `IT | EN` nella navbar in alto salva la scelta nel browser
+(`localStorage`) e riscrive l'URL in `?lang=en`: il link si può condividere e
+riaprire direttamente in inglese. La prima visita è sempre in italiano.
+Se `text.en.json` manca o non si carica, il sito ricade automaticamente
+sull'italiano invece di svuotarsi.
+
+Il cambio lingua avviene senza ricaricare la pagina: i testi vengono rimontati
+in place, quindi non si perde la posizione di scorrimento.
+
 Le immagini dei fogli banditi sono referenziate per `key` (`banned`, `flood`):
 il JS cerca i file corrispondenti in `asset/optimized/<key>-640|1200.webp|jpg`.
-Se ne aggiungi una nuova, generala con la stessa nomenclatura e indicane la
-`key`, più `width` e `height` originali (servono a evitare salti di layout).
+Le carte del Muro (`muro.cards`) usano lo stesso schema ma con i suffissi
+`-480` e `-832`. Se aggiungi una carta o un foglio nuovo, generala con la stessa
+nomenclatura e indicane `key`, più `width` e `height` originali (servono a
+evitare salti di layout).
 
 ## Deploy su GitHub Pages
 
@@ -80,10 +100,19 @@ Non servono Actions, né un piano a pagamento: con ~500 visite al mese il sito
 sta ampiamente dentro i limiti di GitHub Pages (le immagini ottimizzate pesano
 poco più di 300 KB per visita).
 
+La versione inglese non cambia nulla lato hosting: aggiunge solo un file JSON da
+~6 KB, caricato esclusivamente quando si sceglie l'inglese. I tag `hreflang` in
+`index.html` usano URL assoluti e vanno aggiornati se il sito cambia dominio.
+Con una sola pagina la SEO inglese resta più debole di quella italiana: per un
+URL dedicato si potrà aggiungere in futuro una cartella `/en/` che riusa gli
+stessi file.
+
 ## Accessibilità e prestazioni
 
 - Navigazione da tastiera, focus visibile, skip link, `aria-current` sul menu,
   menu mobile chiuso con Esc.
+- Il selettore lingua `IT | EN` usa veri `<button>` con `aria-pressed` e nomi
+  estesi per gli screen reader; a ogni cambio si aggiorna anche `<html lang>`.
 - Le due liste bandite si aprono in un `<dialog>` nativo: Esc per chiudere,
   frecce per cambiare foglio, focus riportato al pulsante di origine.
 - Animazioni d'ingresso disattivate con `prefers-reduced-motion: reduce`.
