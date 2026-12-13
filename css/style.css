@@ -161,6 +161,36 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
 }
 
+/* ---------- selettore lingua ---------------------------------------------- */
+
+.lang-switch {
+  display: inline-flex;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  border-radius: 2px;
+}
+.lang-switch button {
+  appearance: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  background: transparent;
+  border: 0;
+  color: var(--bone-dim);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.lang-switch button + button { border-left: 1px solid var(--line-dark); }
+.lang-switch button:hover { color: var(--bone); }
+.lang-switch button[aria-pressed="true"] { background: var(--red); color: #fff; }
+.lang-switch button:focus-visible { outline-offset: -3px; }
+
 .nav-toggle {
   display: inline-flex;
   align-items: center;
@@ -486,6 +516,9 @@ button { font: inherit; color: inherit; }
   max-width: 66ch;
   font-size: calc(1rem + 2px);
   color: var(--bone-dim);
+  /* "scartare/distruggere/bandire/rimischiare" non ha punti di a capo:
+     senza questo, su schermi stretti allarga la pagina. */
+  overflow-wrap: break-word;
 }
 
 /* ---------- banned -------------------------------------------------------- */
@@ -601,6 +634,11 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--line-dark);
 }
 .lightbox-stage img { width: 100%; }
+.lightbox-muro .lightbox-stage img {
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
 
 .lightbox-caption {
   font-size: calc(0.9rem + 2px);
@@ -628,6 +666,7 @@ button { font: inherit; color: inherit; }
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 .lb-btn:hover { border-color: var(--red); color: var(--red-tint); }
+.lb-btn[hidden] { display: none; }
 .lb-close { margin-left: auto; }
 
 .lightbox-counter {
@@ -706,6 +745,40 @@ button { font: inherit; color: inherit; }
   font-size: calc(0.88rem + 2px);
   color: var(--bone-faint);
 }
+
+/* ---------- muro della vergogna -------------------------------------------- */
+
+.section-muro {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+.section-muro .section-inner::before { background: var(--line-paper); }
+.section-muro .lead { color: var(--paper-dim); }
+.section-muro .prose p:first-child::first-line { color: var(--paper-ink); }
+
+.muro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 5vw, 4rem);
+}
+.muro-copy .section-head { margin-bottom: 1.5rem; }
+
+.muro-cards {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+  justify-items: center;
+}
+.shame-slot { width: 100%; max-width: 25rem; }
+
+.shame-card {
+  transform: rotate(-1.4deg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+}
+.shame-card:nth-child(even) { transform: rotate(1.2deg); }
+.shame-card:hover,
+.shame-card:focus-within { transform: none; }
+.shame-card .sheet-title { font-size: clamp(1.6rem, 5vw, 2rem); }
+.shame-card .sheet-tag { white-space: nowrap; }
 
 /* ---------- footer -------------------------------------------------------- */
 
@@ -813,6 +886,12 @@ button { font: inherit; color: inherit; }
 
 /* ---------- desktop ------------------------------------------------------- */
 
+@media (max-width: 430px) {
+  .nav-inner { gap: 0.5rem; }
+  .brand-name { font-size: 1.1rem; }
+  .lang-switch button { min-width: 2.4rem; padding-inline: 0.3rem; }
+}
+
 @media (min-width: 820px) {
   .clause {
     grid-template-columns: 11rem minmax(0, 1fr);
@@ -821,6 +900,12 @@ button { font: inherit; color: inherit; }
   }
 
   .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .muro-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+  }
+  .muro-cards { justify-items: end; }
 }
 
 @media (min-width: 900px) {

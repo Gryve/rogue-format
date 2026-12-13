@@ -55,7 +55,8 @@ Nella repository trovi diverse cartelle. Te ne interessano solo due:
 
 | File | A cosa serve |
 | --- | --- |
-| `text.json` | **Tutti i testi del sito.** Ogni frase che leggi online viene da qui. |
+| `text.json` | **Tutti i testi del sito, in italiano.** Ogni frase che leggi online viene da qui. |
+| `text.en.json` | **Gli stessi testi in inglese.** Stesse etichette, testi tradotti. |
 | `asset/optimized/` | **Le immagini che il sito mostra.** Sono queste che si sostituiscono. |
 
 Il resto (`index.html`, `css/`, `js/`, `tools/`) è il motore del sito: non aprirlo,
@@ -153,6 +154,21 @@ Cerca `"clauses"`. Ogni clausola ha `title` (nome grande), `tag` (riga rossa) e
 
 Cerca `"banned"` e poi `"caption"`: è il testo sotto l'immagine del foglio.
 
+### Cambiare o aggiungere una carta del "Muro della vergogna"
+
+Cerca `"muro"`. Ogni carta ha:
+
+- `name`: il titolo sopra la carta;
+- `tag`: l'etichetta (es. "Carta n. 01");
+- `caption`: il testo sotto la carta;
+- `alt`: la descrizione per chi usa uno screen reader;
+- `key`: il nome dei file immagine (capitolo 8). **Non cambiarlo** da solo:
+  deve corrispondere ai nomi dei file.
+
+Per aggiungere un'altra carta copia un blocco intero dentro `"cards"`, metti la
+virgola dopo il blocco precedente e cambia `key`, `name`, `tag`, `caption`, `alt`.
+Poi carica le quattro immagini con lo stesso `key` (capitolo 8).
+
 ## 8. Sostituire un'immagine
 
 Il sito usa le immagini già ottimizzate nella cartella **`asset/optimized/`**, con nomi
@@ -162,6 +178,7 @@ precisi, e i due SVG del logo nella cartella **`asset/logo/`**.
 | --- | --- |
 | Foglio "Bandite" | `asset/optimized/banned-640.webp`, `banned-1200.webp`, `banned-640.jpg`, `banned-1200.jpg` |
 | Foglio "Floodgate" | `asset/optimized/flood-640.webp`, `flood-1200.webp`, `flood-640.jpg`, `flood-1200.jpg` |
+| Carta del "Muro della vergogna" | `asset/optimized/wallofshame-480.webp`, `wallofshame-832.webp`, `wallofshame-480.jpg`, `wallofshame-832.jpg` |
 | Logo (hero, menu, footer) | `asset/logo/rogue-lockup.svg` (hero) e `asset/logo/rogue-mark.svg` (menu e footer) |
 | Logo su fondo chiaro | `asset/logo/rogue-lockup-onlight.svg` e `asset/logo/rogue-mark-onlight.svg` |
 | Icona della scheda | `asset/optimized/favicon.svg`, `favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png` |
@@ -174,7 +191,8 @@ sopra un fondo chiaro (stampa, fogli): per usarle basta cambiare il percorso nel
 dell'immagine.
 
 Il numero è la larghezza: **640** è l'anteprima nella lista, **1200** è la versione
-grande che si apre cliccando "Ingrandisci il foglio".
+grande che si apre cliccando "Ingrandisci il foglio". Per le carte del Muro i numeri
+sono **480** (anteprima) e **832** (versione ingrandita).
 
 ### Passi
 
@@ -242,7 +260,29 @@ una nuova Pull Request.
 Niente di tutto questo è irreversibile: GitHub tiene la storia di ogni modifica e si
 può sempre tornare indietro.
 
-## 12. Cosa non si può fare solo col JSON
+## 12. La versione inglese
+
+Il sito ha un selettore `IT | EN` in alto. L'italiano è in `text.json`, l'inglese
+in **`text.en.json`**: due file separati, ma con le **stesse etichette**
+(`"title"`, `"lead"`, `"when"`…) e la stessa struttura.
+
+Per modificare l'inglese valgono esattamente le stesse regole del capitolo 6:
+apri `text.en.json`, cambia solo il testo tra le virgolette, Commit → Pull Request.
+
+Attenzione: **i due file non si aggiornano da soli**. Se correggi una frase in
+italiano, la corrispondente frase inglese resta com'era finché non la modifichi
+anche in `text.en.json` (e viceversa).
+
+Cose da sapere:
+
+- Le immagini (fogli banditi, carte del Muro, logo) sono **condivise** tra le due
+  lingue: non vanno duplicate.
+- Chi apre il sito per la prima volta lo vede in italiano; l'inglese si attiva dal
+  selettore e la scelta viene ricordata dal browser.
+- Il link `?lang=en` apre direttamente la versione inglese e si può condividere.
+- Se `text.en.json` venisse rotto, il sito mostrerebbe l'italiano senza errori.
+
+## 13. Cosa non si può fare solo col JSON
 
 Con `text.json` puoi cambiare tutti i **contenuti**: frasi, titoli, didascalie,
 appuntamenti, clausole, fogli banditi, link.
@@ -261,7 +301,9 @@ Per queste cose serve modificare il codice (`index.html`, `css/style.css`,
 | Voglio... | Dove | Come |
 | --- | --- | --- |
 | Cambiare una frase | `text.json` | matita → modifica → Commit → Pull Request |
+| Cambiare una frase inglese | `text.en.json` | stesso procedimento, stesse regole |
 | Aggiungere un appuntamento | `text.json` → `doveGiocare.events` | copia un blocco, cambia i valori, attento alla virgola |
+| Aggiungere una carta al Muro | `text.json` → `muro.cards` | copia un blocco e carica le immagini con lo stesso `key` |
 | Cambiare un'immagine | `asset/optimized/` | elimina il vecchio → Upload del nuovo → Pull Request |
 | Annullare | pagina della Pull Request | "Close pull request" |
 | Pubblicare | pagina della Pull Request | lo fa il responsabile con "Merge" |

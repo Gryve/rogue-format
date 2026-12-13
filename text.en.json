@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "lang": "en",
+    "title": "Rogue Format — Yu-Gi-Oh! at a lower power level",
+    "description": "An alternative Yu-Gi-Oh! format with a lower power level, without the most toxic cards and strategies. Three clauses and a banlist that adds to Konami's official one"
+  },
+  "nav": {
+    "brand": "Rogue Format",
+    "logoAlt": "Rogue Format logo: a fierce face among sharp shards, above the word ROGUE.",
+    "menuLabel": "Site sections",
+    "links": [
+      { "target": "#scopri", "label": "Discover" },
+      { "target": "#regole", "label": "The rules" },
+      { "target": "#banned", "label": "The banlist" },
+      { "target": "#dove-giocare", "label": "Where to play" }
+    ],
+    "cta": { "target": "#muro", "label": "The wall" }
+  },
+  "hero": {
+    "kicker": "An alternative Yu-Gi-Oh! format",
+    "title": "Rogue Format",
+    "subtitle": "An alternative Yu-Gi-Oh! format with a lower power level, without the most toxic cards and strategies. Three clauses and a banlist that adds to Konami's official one",
+    "primaryCta": { "target": "#scopri", "label": "Discover the format" },
+    "secondaryCta": { "target": "#regole", "label": "Read the rules" },
+    "logoAlt": "Rogue Format logo: a fierce face among sharp shards, above the word ROGUE.",
+    "scrollHint": "Scroll"
+  },
+  "scopri": {
+    "title": "Discover the format",
+    "lead": "Rogue Format is a Yu-Gi-Oh! format built for players who want to run strong decks without sitting through the most toxic games.",
+    "paragraphs": [
+      "The problem isn't how strong cards are, it's the frustration. End boards packed with negations, decks that stop you from playing, strategies that don't reward interaction and so on...",
+      "Here we try to keep non-games to a minimum. The clauses ban the three practices that ruin games the most, and the power level of the strongest cards is kept in check without erasing the most beloved archetypes.",
+      "The result is a format where you can experiment with deckbuilding, weird tech choices or decks that would otherwise only collect dust in the deckbox."
+    ],
+    "pillarsTitle": "What changes",
+    "pillars": [
+      { "title": "Lower power level", "body": "Many decks stay playable, but they no longer dominate the format." },
+      { "title": "No floodgates", "body": "If a card stops you from playing, it has no place in the format." },
+      { "title": "You always get at least one turn", "body": "No skipped turns, no FTKs, no hand loops." }
+    ]
+  },
+  "regole": {
+    "title": "The rules",
+    "lead": "Three clauses. That's the whole format ruleset: everything else is regular Yu-Gi-Oh!.",
+    "clauseLabel": "Clause",
+    "clauses": [
+      {
+        "id": "clausola-regalo-sgradito",
+        "title": "Unwelcome gift",
+        "tag": "Summoning on the opponent's field",
+        "body": "You may summon monsters on your opponent's field as long as they are not floodgate monsters (monsters that stop the opponent from summoning, adding, or activating effects, or that lock them into a type, attribute or archetype)."
+      },
+      {
+        "id": "clausola-ftk",
+        "title": "FTK",
+        "tag": "Winning on the first turn",
+        "body": "It is strictly forbidden: to beat your opponent by dropping their Life Points below 0, to make them skip their first turn, or to win in any other way on the first turn."
+      },
+      {
+        "id": "clausola-handrip",
+        "title": "HandRip",
+        "tag": "Cards taken from the hand",
+        "body": "You may discard/destroy/banish/shuffle back etc. cards from your opponent's hand up to a maximum of 1 per turn. Cards that make your opponent lose cards but then gain the same number back in a single effect are still allowed. (E.g. Delinquent Duo)"
+      }
+    ]
+  },
+  "banned": {
+    "title": "The banlist",
+    "lead": "The cards that don't go into a Rogue deck. Two sheets: the banned cards and the floodgates. (all cards in the Floodgate section are considered banned)",
+    "cards": [
+      {
+        "key": "banned",
+        "title": "Banned",
+        "tag": "Sheet 1",
+        "caption": "The cards that are not played in the format. The sheet also includes the «Limited» row, with the cards allowed as a single copy.",
+        "image": "asset/banned.jpeg",
+        "width": 1233,
+        "height": 872,
+        "alt": "List of the cards banned in Rogue Format.",
+        "button": "Enlarge the sheet"
+      },
+      {
+        "key": "flood",
+        "title": "Floodgate",
+        "tag": "Sheet 2",
+        "caption": "The cards that lock the game down: they stop you from summoning, adding or activating, or they restrict entire types, attributes and archetypes.",
+        "image": "asset/flood.jpeg",
+        "width": 1231,
+        "height": 877,
+        "alt": "List of the floodgate cards banned in Rogue Format.",
+        "button": "Enlarge the sheet"
+      }
+    ],
+    "lightbox": {
+      "label": "Format sheet",
+      "close": "Close",
+      "prev": "Previous sheet",
+      "next": "Next sheet",
+      "counter": "Sheet {current} of {total}",
+      "hint": "Arrow keys to change sheet, Esc to close."
+    }
+  },
+  "doveGiocare": {
+    "title": "Where to play",
+    "lead": "Two fixed weekly events, in two shops in Rome.",
+    "events": [
+      {
+        "when": "Sunday at 4 PM",
+        "place": "Wildfire Store",
+        "city": "Rome",
+        "url": "https://www.wildfirestore.it"
+      },
+      {
+        "when": "Thursday at 8 PM",
+        "place": "Il Covo del Nerd",
+        "city": "Rome",
+        "url": "https://www.ilcovodelnerd.com/il-covo-del-nerd-roma/"
+      }
+    ],
+    "linkLabel": "Shop website",
+    "note": "Times and venues are the ones published by the shops."
+  },
+  "muro": {
+    "title": "Wall of Shame",
+    "lead": "Every tournament has its heroes. Not all of them in the good sense.",
+    "paragraphs": [
+      "This is where custom cards for players who did something unforgettable, that deserve a spotlight during the locals but in the wrong way: a combo announced and never pulled off, a topdeck called with far too much confidence, a side deck that deserves a trial.",
+      "The first card is already up: Riccardo Martellini, Clown Stupido. The wall will be updated whenever something absurd enough happens to earn a new card."
+    ],
+    "cards": [
+      {
+        "key": "wallofshame",
+        "name": "Riccardo Martellini, Clown Stupido",
+        "tag": "Card no. 01",
+        "caption": "Says that he will play Exodia in Raise Moon -> He got scared of bricking -> Doesn't play Exodia anymore",
+        "alt": "Custom Yu-Gi-Oh! card «Riccardo Martellini, Clown Stupido»: a Level 4 Fiend/Effect monster with 1350 ATK and 1400 DEF, showing a clown wielding a staff.",
+        "button": "Enlarge the card",
+        "width": 832,
+        "height": 1175
+      }
+    ],
+    "lightbox": {
+      "label": "Wall card",
+      "close": "Close",
+      "prev": "Previous card",
+      "next": "Next card",
+      "counter": "Card {current} of {total}",
+      "hint": "Esc to close."
+    }
+  },
+  "footer": {
+    "tagline": "A format made by players, for players.",
+    "disclaimer": "Rogue Format is an independent, non-profit initiative with no affiliation to the owners of the Yu-Gi-Oh! rights. Trademarks, characters and images belong to their respective owners.",
+    "backToTop": "Back to top"
+  },
+  "ui": {
+    "skipLink": "Skip to content",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "langLabel": "Site language"
+  }
+}
