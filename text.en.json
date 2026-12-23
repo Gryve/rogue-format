@@ -75,8 +75,8 @@
         "tag": "Sheet 1",
         "caption": "The cards that are not played in the format. The sheet also includes the «Limited» row, with the cards allowed as a single copy.",
         "image": "asset/banned.jpeg",
-        "width": 1233,
-        "height": 872,
+        "width": 1240,
+        "height": 960,
         "alt": "List of the cards banned in Rogue Format.",
         "button": "Enlarge the sheet"
       },
