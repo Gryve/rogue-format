@@ -75,8 +75,8 @@
         "tag": "Foglio 1",
         "caption": "Le carte che non si giocano nel formato. Nel foglio trovi anche la riga «Limited», con le carte ammesse in copia singola.",
         "image": "asset/banned.jpeg",
-        "width": 1233,
-        "height": 872,
+        "width": 1240,
+        "height": 960,
         "alt": "Elenco delle carte bandite nel Rogue Format.",
         "button": "Ingrandisci il foglio"
       },
